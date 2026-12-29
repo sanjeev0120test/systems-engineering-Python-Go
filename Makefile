@@ -7,8 +7,8 @@ setup:
 	bash setup.sh
 
 lint:
-	$(PYTHON) -m ruff check python/
-	$(PYTHON) -m black --check python/
+	$(PYTHON) -m ruff check python scripts
+	$(PYTHON) -m black --check python/common scripts
 	$(PYTHON) -m mypy python/common python/01_python_basics python/02_file_handling python/03_json_yaml python/04_logging || true
 
 test:

@@ -18,6 +18,12 @@ target-version = ["py311"]
 line-length = 100
 target-version = "py311"
 
+[tool.ruff.lint]
+# Lesson tests inject solution names into module globals via load_solution().
+# Keep the default Ruff set, but ignore the loader pattern instead of rewriting
+# every lesson file.
+per-file-ignores = { "python/**/test_lesson.py" = ["F401", "F821", "E402", "I001", "RUF100"], "python/**/lesson.py" = ["E402", "F401", "RUF100", "I001"], "python/**/exercise.py" = ["F401", "UP035"], "python/**/solution.py" = ["F401", "UP035", "UP017", "RUF100"], "python/**/server.py" = ["I001"], "scripts/_verify_imports.py" = ["E402"] }
+
 [tool.mypy]
 python_version = "3.11"
 warn_return_any = true

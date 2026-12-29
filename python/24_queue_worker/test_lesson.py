@@ -58,8 +58,6 @@ def test_failed_jobs_land_in_dlq(queue: FileJobQueue) -> None:
 
 
 def test_output_directory_under_sample_data(tmp_path: Path) -> None:
-    from python.common.paths import output_path
-
     q = FileJobQueue(output_path("queue_worker_test"))
     q.enqueue({"task": "cleanup"})
     assert q.pending_count() == 1

@@ -28,7 +28,7 @@ def load_host_metrics_from_sample() -> dict[str, Any]:
     with host_metrics_path().open("r", encoding="utf-8") as handle:
         data = json.load(handle)
     if not isinstance(data, dict):
-        raise ValueError("host_metrics.json must contain a JSON object")
+        raise TypeError("host_metrics.json must contain a JSON object")
     return data
 
 
