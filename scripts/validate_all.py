@@ -144,6 +144,7 @@ def main() -> None:
         env=env,
         capture_output=True,
         text=True,
+        check=False,
     )
     if r.returncode != 0:
         print(r.stdout)
@@ -161,6 +162,7 @@ def main() -> None:
             env=env,
             capture_output=True,
             text=True,
+            check=False,
         )
         if r.returncode != 0:
             print(r.stdout)
@@ -178,6 +180,7 @@ def main() -> None:
                 capture_output=True,
                 text=True,
                 timeout=30,
+                check=False,
             )
             if r.returncode != 0:
                 print(r.stdout)
@@ -190,15 +193,18 @@ def main() -> None:
         [
             str(python_exe),
             "-c",
-            "from python.common.logging_setup import get_logger, new_trace_id; "
-            "from python.common.paths import sample_data_path; "
-            "assert sample_data_path('logs','access.log').exists(); "
-            "print('imports ok')",
+            (
+                "from python.common.logging_setup import get_logger, new_trace_id; "
+                "from python.common.paths import sample_data_path; "
+                "assert sample_data_path('logs','access.log').exists(); "
+                "print('imports ok')"
+            ),
         ],
         cwd=ROOT,
         env=env,
         capture_output=True,
         text=True,
+        check=False,
     )
     if r.returncode != 0:
         fail(f"Import smoke failed: {r.stderr}")

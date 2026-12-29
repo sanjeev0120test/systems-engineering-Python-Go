@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from python.common.logging_setup import new_trace_id  # noqa: E402
-from python.common.paths import sample_data_path  # noqa: E402
+from python.common.logging_setup import new_trace_id
+from python.common.paths import sample_data_path
 
 assert len(new_trace_id()) == 16
 assert sample_data_path("logs", "access.log").exists()
